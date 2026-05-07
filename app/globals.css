@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE TOKENS
+   ============================================ */
+:root {
+  --canvas: #F8F9F7;
+  --surface: #FFFFFF;
+  --sage: #F2F7F2;
+  --ink-900: #0A0E0B;
+  --ink-700: #1F2522;
+  --ink-500: #5A6361;
+  --ink-300: #A3ABA8;
+  --border: #E2E6E3;
+  --forest: #2F5B3E;
+  --forest-deep: #244531;
+  --forest-soft: #BFD3C2;
+  --forest-mist: #DEEAE0;
+}
+
+/* ============================================
+   RESET / BASE
+   ============================================ */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink-900);
+  font-family: "DM Sans", system-ui, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main, header, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.font-display {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  font-variation-settings: "wdth" 100;
+}
+
+.headline {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+  font-variation-settings: "wdth" 100;
+}
+
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  font-weight: 500;
+}
+
+/* ============================================
+   PREMIUM SECTION DIVIDER
+   ============================================ */
+.chapter-divider {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+.chapter-divider .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--forest);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.chapter-divider .title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink-900);
+  flex-shrink: 0;
+}
+.chapter-divider .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================
+   COMPONENTS
+   ============================================ */
+.dot-forest {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--forest);
+}
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-family: "JetBrains Mono", monospace;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-700);
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+}
+
+.tech-pill:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+/* Selection */
+::selection {
+  background: var(--forest);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-300);
+  border-radius: 5px;
+  border: 2px solid var(--canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest);
+}
+
+/* Underline animation */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--forest);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Container */
+.container-x {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-x {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Premium project card */
+.project-card-premium {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+.project-card-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--forest);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.project-card-premium:hover {
+  border-color: var(--forest-soft);
+  box-shadow: 0 8px 24px -8px rgba(47, 91, 62, 0.12);
+  transform: translateY(-2px);
+}
+.project-card-premium:hover::before {
+  transform: scaleY(1);
+  transform-origin: top;
+}
